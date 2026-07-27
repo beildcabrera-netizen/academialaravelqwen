@@ -28,8 +28,10 @@ use App\Http\Controllers\Api\Store\PurchaseOrderController;
 use App\Http\Controllers\Api\Store\InventoryController;
 use Illuminate\Support\Facades\Route;
 
-Route::post('/login', [AuthController::class, 'login']);
+// Public routes (no authentication required)
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 
+// Authenticated routes
 Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -39,6 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'index']);
         Route::get('/dashboard/birthdays', [DashboardController::class, 'birthdays']);
         Route::get('/dashboard/expirations', [DashboardController::class, 'expirations']);
+        Route::get('/dashboard/pending-payments', [DashboardController::class, 'pendingPayments']);
         Route::get('/dashboard/employees-inside', [DashboardController::class, 'employeesInside']);
         Route::get('/dashboard/pending-discrepancies', [DashboardController::class, 'pendingDiscrepancies']);
         Route::get('/dashboard/force-closed-sessions', [DashboardController::class, 'forceClosedSessions']);
@@ -152,8 +155,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/inventory/stock-value', [InventoryController::class, 'stockValue']);
         Route::get('/inventory/stock-by-category', [InventoryController::class, 'stockByCategory']);
 
-        Route::get('/reports/sales', [SaleController::class, 'index']);
-        Route::get('/reports/products', [ProductController::class, 'index']);
+        // Duplicate report routes removed - use /api/reports/* endpoints instead
 
         Route::apiResource('backups', BackupController::class)->only(['index', 'store']);
         Route::post('/backups/import', [BackupController::class, 'import']);

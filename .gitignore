@@ -1,28 +1,47 @@
-/node_modules
-/public/build
-/public/hot
-/public/storage
-/vendor
+```
+# Compiled and build artifacts
+*.pyc
+__pycache__/
+*.o
+*.obj
+dist/
+build/
+target/
+
+# Dependencies
+node_modules/
+vendor/
+composer.lock
 .env
-.env.backup
-.env.production
-.phpunit.result.cache
-Homestead.json
-Homestead.yaml
-auth.json
-npm-debug.log
-yarn-error.log
-/.fleet
-/.idea
-/.vscode
-/bootstrap/cache/*
+.env.local
+.env.*
+
+# Logs and temp files
+*.log
+*.tmp
+*.swp
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Laravel specific
+/storage/logs/*
 /storage/framework/cache/data/*
 /storage/framework/sessions/*
 /storage/framework/views/*
-/storage/logs/*
-*.rar
-*.zip
-.opencode/
-.specify/
-specs/
-respuesta.txt
+/bootstrap/cache/*
+!.env.example
+!.env
+```

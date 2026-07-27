@@ -39,6 +39,12 @@ class DemoSeeder extends Seeder
 
     public function run(): void
     {
+        // Check if demo data already exists to prevent duplicates
+        if (Person::where('ci', '18456789')->exists()) {
+            $this->command->info('Demo data already exists. Skipping DemoSeeder.');
+            return;
+        }
+
         $this->seedProfessors();
         $this->seedReceptionist();
         $this->seedStudents();

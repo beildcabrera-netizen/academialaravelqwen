@@ -37,10 +37,10 @@ class PaymentController extends Controller
         $validated = $request->validate([
             'enrollment_id' => 'required|integer|exists:academic_enrollments,id',
             'amount' => 'required|numeric|min:0.01',
-            'payment_method' => 'required|in:cash,transfer,card,mobile',
+            'payment_method' => 'required|in:cash,card,transfer,other',
             'reference_code' => 'nullable|string|max:100',
             'payment_date' => 'required|date',
-            'description' => 'nullable|string|max:255',
+            'description' => 'nullable|string|max:500',
             'promotion_id' => 'nullable|integer|exists:academic_promotions,id',
             'discount_percentage' => 'nullable|numeric|min:0|max:100',
         ]);

@@ -17,11 +17,14 @@ class CategorySeeder extends Seeder
         ];
 
         foreach ($categories as $category) {
-            DB::table('store_categories')->insert(array_merge($category, [
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]));
+            DB::table('store_categories')->updateOrInsert(
+                ['name' => $category['name']], // Unique key to check existence
+                array_merge($category, [
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ])
+            );
         }
     }
 }

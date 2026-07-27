@@ -20,11 +20,14 @@ class PlanSeeder extends Seeder
         ];
 
         foreach ($plans as $plan) {
-            DB::table('academic_plans')->insert(array_merge($plan, [
-                'is_active' => true,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]));
+            DB::table('academic_plans')->updateOrInsert(
+                ['name' => $plan['name']], // Unique key to check existence
+                array_merge($plan, [
+                    'is_active' => true,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ])
+            );
         }
     }
 }

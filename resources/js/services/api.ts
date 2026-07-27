@@ -385,14 +385,62 @@ export const expensesApi = {
 export const dashboardApi = {
   stats: () =>
     api.get<ApiResponse<{
-      academy: { today_classes: number; pending_attendance: number; total_students: number; monthly_payments: number; pending_enrollments: number };
-      store: { daily_sales: number; weekly_sales: number; monthly_sales: number; low_stock_products: number };
-      cash: { has_open_session: boolean; open_session: import('../lib/types').CashSession | null };
+      academy: { 
+        today_classes: number; 
+        pending_attendance: number; 
+        total_students: number; 
+        monthly_payments: number; 
+        pending_enrollments: number;
+        new_students_this_month: number;
+        payments_today: number;
+        active_groups: number;
+        attendance_today: number;
+      };
+      store: { 
+        daily_sales: number; 
+        weekly_sales: number; 
+        monthly_sales: number; 
+        low_stock_products: number;
+        daily_sales_count: number;
+        weekly_sales_count: number;
+        monthly_sales_count: number;
+        sales_yesterday: number;
+        sales_last_week: number;
+        sales_last_month: number;
+        total_products: number;
+        out_of_stock_products: number;
+      };
+      cash: { 
+        has_open_session: boolean; 
+        open_session: import('../lib/types').CashSession | null;
+        cash_today: number;
+        cash_sessions_today: number;
+      };
+      kpi_trends: {
+        sales_growth_daily: number;
+        sales_growth_weekly: number;
+        sales_growth_monthly: number;
+        payments_growth_daily: number;
+        payments_growth_monthly: number;
+        students_growth_monthly: number;
+      };
     }>>('/dashboard').then(d => extractData(d.data)),
   birthdays: () =>
     api.get<ApiResponse<Array<{ student: import('../lib/types').Student; age: number; days_until: number }>>>('/dashboard/birthdays').then(d => extractData(d.data)),
   expirations: () =>
-    api.get<ApiResponse<Array<{ student: import('../lib/types').Student; enrollment: import('../lib/types').AcademicEnrollment; days_remaining: number }>>>('/dashboard/expirations').then(d => extractData(d.data)),
+    api.get<ApiResponse<Array<{ student: import('../lib/types').Student; enrollment: import('../lib/types').AcademicEnrollment; days_remaining: number; has_pending_payment: boolean; last_payment_date?: string }>>>('/dashboard/expirations').then(d => extractData(d.data)),
+  pendingPayments: () =>
+    api.get<ApiResponse<Array<{ 
+      student: import('../lib/types').Student; 
+      enrollment: import('../lib/types').AcademicEnrollment; 
+      group: import('../lib/types').AcademicGroup;
+      plan: import('../lib/types').AcademicPlan;
+      pending_amount: number;
+      pending_count: number;
+      oldest_pending_date?: string;
+      days_overdue: number;
+      whatsapp_phone?: string;
+    }>>>('/dashboard/pending-payments').then(d => extractData(d.data)),
   employeesInside: () =>
     api.get<ApiResponse<Array<{ employee: import('../lib/types').Employee; checked_in_at: string; hours_inside: number }>>>('/dashboard/employees-inside').then(d => extractData(d.data)),
   pendingDiscrepancies: () =>
