@@ -9,6 +9,7 @@ use App\Shared\Models\CashSession;
 use App\Shared\Models\CashMovement;
 use App\Shared\Services\ReceiptService;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Container\Container;
 
 class PaymentService
 {
@@ -19,7 +20,7 @@ class PaymentService
      */
     public function __construct()
     {
-        $this->receiptService = new ReceiptService();
+        $this->receiptService = Container::getInstance()->make(ReceiptService::class);
     }
 
     /**

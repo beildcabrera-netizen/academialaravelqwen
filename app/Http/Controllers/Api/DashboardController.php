@@ -63,6 +63,16 @@ class DashboardController extends Controller
         ]);
     }
 
+    public function pendingPayments(Request $request): JsonResponse
+    {
+        $daysAhead = (int) $request->get('days', 7);
+
+        return response()->json([
+            'success' => true,
+            'data' => $this->dashboardService->getPendingPayments($daysAhead),
+        ]);
+    }
+
     public function whatsappUrl(Request $request): JsonResponse
     {
         $validated = $request->validate([

@@ -37,8 +37,9 @@ class ProductController extends Controller
     {
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'sku' => 'nullable|string|max:50',
-            'barcode' => 'nullable|string|max:50',
+            'code' => 'required|string|max:50|unique:store_products,code',
+            'sku' => 'nullable|string|max:50|unique:store_products,sku',
+            'barcode' => 'nullable|string|max:50|unique:store_products,barcode',
             'category_id' => 'required|integer|exists:store_categories,id',
             'supplier_id' => 'nullable|integer|exists:store_suppliers,id',
             'description' => 'nullable|string|max:500',
@@ -50,8 +51,8 @@ class ProductController extends Controller
             'has_variants' => 'boolean',
             'variants' => 'nullable|array',
             'variants.*.name' => 'required_with:variants|string',
-            'variants.*.sku' => 'nullable|string',
-            'variants.*.barcode' => 'nullable|string',
+            'variants.*.sku' => 'nullable|string|unique:store_product_variants,sku',
+            'variants.*.barcode' => 'nullable|string|unique:store_product_variants,barcode',
             'variants.*.stock_quantity' => 'nullable|integer|min:0',
             'variants.*.min_stock_level' => 'nullable|integer|min:0',
         ]);

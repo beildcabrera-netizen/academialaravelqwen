@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('cash_movements', function (Blueprint $table) {
             $table->id();
             $table->foreignId('cash_session_id')->constrained('cash_sessions')->restrictOnDelete();
-            $table->enum('type', ['withdrawal', 'expense', 'adjustment']);
+            $table->enum('type', ['income', 'withdrawal', 'expense', 'adjustment']);
             $table->enum('module', ['academy', 'store', 'general']);
             $table->decimal('amount', 10, 2);
             $table->text('description');
@@ -19,6 +19,10 @@ return new class extends Migration
             $table->unsignedBigInteger('reference_id')->nullable();
             $table->foreignId('registered_by')->constrained('users')->restrictOnDelete();
             $table->timestamps();
+            
+            // Add index for common queries by type and module
+            $table->index(['type', 'module']);
+            $table->index('cash_session_id');
         });
     }
 

@@ -40,10 +40,10 @@ class SaleController extends Controller
             'items.*.product_id' => 'required|integer|exists:store_products,id',
             'items.*.quantity' => 'required|integer|min:1',
             'items.*.discount' => 'nullable|numeric|min:0',
-            'payment_method' => 'required|in:cash,transfer,card,mobile',
+            'payment_method' => 'required|in:cash,card,transfer,other',
             'cash_received' => 'nullable|numeric|min:0',
             'reference_code' => 'nullable|string|max:100',
-            'notes' => 'nullable|string|max:255',
+            'notes' => 'nullable|string|max:500',
         ]);
 
         $sale = $this->saleService->create(

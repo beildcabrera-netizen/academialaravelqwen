@@ -37,10 +37,10 @@ class StudentController extends Controller
         $validated = $request->validate([
             'person.first_name' => 'required|string|max:100',
             'person.last_name' => 'required|string|max:100',
-            'person.ci' => 'required|string|max:20',
+            'person.ci' => 'required|string|max:20|unique:people,ci',
             'person.born_date' => 'required|date',
             'person.phone' => 'nullable|string|max:20',
-            'person.email' => 'nullable|email|max:255',
+            'person.email' => 'nullable|email|max:255|unique:people,email',
             'person.address' => 'nullable|string|max:255',
             'emergency_contact' => 'nullable|array',
             'emergency_contact.name' => 'required_with:emergency_contact|string',
